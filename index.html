@@ -3,43 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Code Portfolio</title>
+    <title>Code Portfolio - ลัญฉกร</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #f4f4f9; color: #333; }
-        header { background: #24292e; color: #fff; padding: 2rem; text-align: center; }
-        .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
-        .project-card { background: #fff; padding: 1.5rem; margin-bottom: 1rem; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .btn { display: inline-block; background: #2ea44f; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 4px; margin-top: 0.5rem; }
-        .btn:hover { background: #2c974b; }
+        /* ตั้งค่าพื้นฐาน */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; background-color: #f6f8fa; color: #24292e; }
+        
+        /* ส่วนหัว (Header) */
+        header { background-color: #24292e; color: #ffffff; padding: 3rem 1rem; text-align: center; }
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        header p { color: #8b949e; font-size: 1.1rem; }
+
+        /* กล่องเนื้อหาหลัก */
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
+        
+        /* ส่วนแนะนำตัว */
+        .profile-section { background: #ffffff; padding: 2rem; border-radius: 6px; border: 1px solid #d0d7de; margin-bottom: 2rem; }
+        .profile-section h2 { margin-bottom: 1rem; color: #0969da; }
+
+        /* ส่วนแสดงผลงาน (Code Sharing Grid) */
+        .grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+        @media (min-width: 768px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+        /* การ์ดโปรเจกต์ */
+        .project-card { background: #ffffff; border: 1px solid #d0d7de; border-radius: 6px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s; }
+        .project-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .project-title { font-size: 1.25rem; color: #0969da; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .project-desc { font-size: 0.95rem; color: #57606a; margin-bottom: 1.5rem; flex-grow: 1; }
+        
+        /* แท็กบอกภาษาที่ใช้ */
+        .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .tag { background: #ddf4ff; color: #0969da; font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 2rem; font-weight: bold; }
+
+        /* ปุ่มกด */
+        .btn { display: inline-block; background-color: #2ea44f; color: #ffffff; padding: 0.6rem 1.2rem; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 0.9rem; text-align: center; transition: background 0.2s; }
+        .btn:hover { background-color: #2c974b; }
+
+        /* ส่วนท้าย (Footer) */
+        footer { text-align: center; padding: 2rem; color: #57606a; font-size: 0.85rem; margin-top: 4rem; border-top: 1px solid #d0d7de; }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>แฟ้มสะสมผลงาน (Code Sharing)</h1>
-        <p>ยินดีต้อนรับสู่พื้นที่รวบรวมโปรเจกต์และซอร์สโค้ดของฉัน</p>
+        <h1>💻 My Code Portfolio</h1>
+        <p>คลังสะสมซอร์สโค้ด และโปรเจกต์พัฒนาซอฟต์แวร์</p>
     </header>
 
     <div class="container">
-        <h2>แนะนำตัว</h2>
-        <p>สวัสดีครับ/ค่ะ ฉันชื่อ [ชื่อของคุณ] กำลังศึกษา/สนใจในด้านการเขียนโปรแกรม นี่คือผลงานส่วนหนึ่งที่ฉันได้พัฒนาขึ้น</p>
         
-        <hr>
+        <section class="profile-section">
+            <h2>👤 ข้อมูลผู้จัดทำ</h2>
+            <p><strong>ชื่อ-นามสกุล:</strong> นาย/นางสาว ลัญฉกร [นามสกุลของคุณ]</p>
+            <p><strong>ห้อง/เลขที่:</strong> ม.[ระบุชั้นเรียน] เลขที่ 05</p>
+            <p><strong>ความสนใจ:</strong> การเขียนโปรแกรม, พัฒนาเว็บไซต์ (Web Development) และเทคโนโลยี</p>
+        </section>
 
-        <h2>ผลงานและคลังโค้ด (My Projects)</h2>
+        <h2>📂 ผลงานและโค้ดที่แชร์ (Projects)</h2>
         
-        <div class="project-card">
-            <h3>🚀 โปรเจกต์ที่ 1: [ชื่อโปรเจกต์ เช่น เว็บเครื่องคิดเลข]</h3>
-            <p>รายละเอียดสั้นๆ: เป็นเว็บแอปพลิเคชันที่พัฒนาด้วย HTML, CSS และ JavaScript เพื่อคำนวณผลลัพธ์พื้นฐาน</p>
-            <a href="[ใส่ลิงก์ GitHub Repository ของโปรเจกต์นี้]" class="btn" target="_blank">ดูซอร์สโค้ด (Source Code)</a>
+        <div class="grid">
+            
+            <div class="project-card">
+                <div>
+                    <div class="project-title">📁 Project 01: Calculator Web App</div>
+                    <div class="tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                    <p class="project-desc">โปรแกรมเครื่องคิดเลขบนเว็บไซต์ สามารถคำนวณเลขพื้นฐาน บวก ลบ คูณ หาร ได้อย่างถูกต้อง ออกแบบหน้าตาให้ใช้งานง่าย</p>
+                </div>
+                <a href="#" class="btn" target="_blank">📦 View Source Code</a>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-title">📁 Project 02: Python Data Analysis</div>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Pandas</span>
+                    </div>
+                    <p class="project-desc">โค้ด Python สำหรับวิเคราะห์ข้อมูลสถิตินักเรียนในโรงเรียน และแสดงผลออกมาเป็นกราฟแท่งเพื่อให้อ่านข้อมูลได้ง่ายขึ้น</p>
+                </div>
+                <a href="#" class="btn" target="_blank">📦 View Source Code</a>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-title">📁 Project 03: Mini Text Game</div>
+                    <div class="tags">
+                        <span class="tag">C++</span>
+                    </div>
+                    <p class="project-desc">เกมตอบคำถามถาม-ตอบผ่านหน้าจอ Console พัฒนาด้วยภาษา C++ เพื่อฝึกฝนการใช้เงื่อนไข (If-Else) และลูป (Loop)</p>
+                </div>
+                <a href="#" class="btn" target="_blank">📦 View Source Code</a>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-title">📁 Project 04: Portfolio Website</div>
+                    <div class="tags">
+                        <span class="tag">GitHub Pages</span>
+                        <span class="tag">CSS Flexbox</span>
+                    </div>
+                    <p class="project-desc">เว็บไซต์แฟ้มสะสมผลงานหน้าปัจจุบันนี้ ที่นำมาอัปโหลดขึ้นระบบ GitHub Pages เพื่อเผยแพร่แบบออนไลน์</p>
+                </div>
+                <a href="#" class="btn" target="_blank">📦 View Source Code</a>
+            </div>
+
         </div>
 
-        <div class="project-card">
-            <h3>🤖 โปรเจกต์ที่ 2: [ชื่อโปรเจกต์ เช่น บอท Discord]</h3>
-            <p>รายละเอียดสั้นๆ: พัฒนาด้วย Python เพื่อช่วยจัดการคำสั่งและเปิดเพลงในเซิร์ฟเวอร์</p>
-            <a href="[ใส่ลิงก์ GitHub Repository ของโปรเจกต์นี้]" class="btn" target="_blank">ดูซอร์สโค้ด (Source Code)</a>
-        </div>
     </div>
+
+    <footer>
+        <p>© 2026 ลัญฉกร เลขที่ 05. พัฒนาด้วย HTML & CSS บน GitHub Pages</p>
+    </footer>
 
 </body>
 </html>
